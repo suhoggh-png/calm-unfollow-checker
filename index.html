@@ -61,6 +61,12 @@ button{ font:inherit; color:inherit; }
   font-variant-numeric:tabular-nums;
 }
 @media (max-width:380px){ .bar__sub{ display:none; } }
+.bar__live{
+  max-width:1120px; margin:7px auto 0; padding-top:7px; border-top:1px solid var(--line-2);
+  font-size:11.5px; line-height:1.4; color:var(--ink-2); letter-spacing:.01em;
+  font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bar__live[hidden]{ display:none; }
 
 /* ── layout ──────────────────────────── */
 .layout{
@@ -74,9 +80,9 @@ button{ font:inherit; color:inherit; }
     display:grid; grid-template-columns:minmax(0,450px) minmax(0,1fr); gap:32px; align-items:start;
     padding:26px 28px calc(48px + env(safe-area-inset-bottom));
   }
-  .col--right{ position:sticky; top:calc(env(safe-area-inset-top) + 72px); }
+  .col--right{ position:sticky; top:calc(env(safe-area-inset-top) + 98px); }
 }
-.panel{ min-width:0; scroll-margin-top:76px; }
+.panel{ min-width:0; scroll-margin-top:98px; }
 .sec__head{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; min-width:0; }
 .sec__num{ font-family:var(--font-num); font-size:12px; letter-spacing:.14em; color:var(--accent); flex:0 0 auto; }
 .sec__title{ font-family:var(--font-display); font-size:18.5px; font-weight:500; letter-spacing:-.02em; flex:0 0 auto; }
@@ -109,7 +115,7 @@ button{ font:inherit; color:inherit; }
   border:1px solid var(--line); border-radius:13px; background:var(--surface-2);
   padding:10px 14px; font-size:13px; font-weight:600; letter-spacing:-.01em;
   cursor:pointer; transition:transform .12s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
-  -webkit-tap-highlight-color:transparent; user-select:none;
+  -webkit-tap-highlight-color:transparent; user-select:none; text-decoration:none;
 }
 .btn:active{ transform:scale(.975); }
 .btn--ghost{ background:transparent; color:var(--ink-2); }
@@ -120,6 +126,14 @@ button{ font:inherit; color:inherit; }
 }
 .btn--lg{ min-height:52px; font-size:15.5px; padding:13px 18px; flex:1 1 190px; border-radius:15px; }
 .btn--full{ flex:1 1 100%; }
+.btn--live{
+  width:100%; min-height:50px; font-size:15px; border-radius:15px; text-decoration:none;
+  color:#FFE3E7; background:linear-gradient(180deg, rgba(216,90,111,.30) 0%, rgba(178,34,42,.30) 100%);
+  border:1px solid rgba(216,90,111,.65);
+  box-shadow:0 10px 24px -16px rgba(216,90,111,.9), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.btn--live:active{ transform:scale(.975); }
+.live-row{ margin-bottom:12px; }
 .btn:disabled{ opacity:.42; cursor:default; transform:none; }
 
 /* ── textarea & file ─────────────────── */
@@ -332,6 +346,7 @@ button{ font:inherit; color:inherit; }
     <h1 class="bar__title">calm 팔취 체커</h1>
     <span class="bar__sub" id="barBaseline">기준선 337명</span>
   </div>
+  <p class="bar__live" id="liveMeta" hidden></p>
 </header>
 
 <main class="layout">
@@ -368,6 +383,9 @@ button{ font:inherit; color:inherit; }
         <span class="sec__hint">새 목록 붙여넣기</span>
       </div>
       <div class="card">
+        <div class="live-row">
+          <a class="btn btn--live" id="btnLive" href="prompt:calm 팔취 체커 실시간 팔로워 목록 불러와서 비교해 줘.">🔄 실시간 불러오기</a>
+        </div>
         <label class="sr-only" for="curText">현재 팔로워 목록 텍스트</label>
         <textarea id="curText" class="area" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="done" placeholder="인스타 팔로워 목록을 그대로 붙여넣으세요.&#10;아이디·한글 이름·'팔로우'·'삭제'가 섞여 있어도 아이디만 자동으로 뽑아요."></textarea>
         <div class="parse-row">
@@ -475,6 +493,7 @@ button{ font:inherit; color:inherit; }
   var DEFAULT_IDS = ["llama.3712616", "unicorn.29750254", "nch1.52", "mina0100204", "j1.xxn_", "msh_l08", "kangaroo.4387897", "po1z7a", "grip.kr_official", "iguana.54153193", "zxjkqw4", "won_oo_07", "spac.e10001", "zebra.7251920", "duck.6805814", "quail.6188403", "quail.86321765", "cold_bro.se", "bagjiyu7329", "couple_.meeting", "h.lukii_3", "fucking._11", "giraffe.7567709", "jaejae09098", "swan.96084309", "na0909634", "mins_158", "seoul_176", "yh._.2010", "kptizxe._.99", "pazzxe_0", "hwhvfo1", "ralenq1", "horse.63725429", "lion.9056299", "a_0.6y", "nxeon12", "nomalove_", "jpm_sy", "leopard.9268395", "0000._.aaaa0", "dragon.2007162", "camel.38213343", "syh.yim", "camel.475797", "ox.wno", "rabbit.900204", "sill.gusss", "gazelle.94299277", "iilloveu.486", "ohgy_07", "99_tae.___", "l08_______", "l_kilihi", "_j.x_08", "soge3471", "jyj_121012", "gecko.62162045", "se.wxn__", "ruff2lz", "abirkhan_008", "raizblazing", "kapalsampahdaurulang", "palzxc2", "bunnieziep", "rijandraibe", "primssss2026", "sara_hwalterman", "monerul31m", "jukees.x", "ngendahayo5178", "dipeshsir3", "sheraamiaw", "ryannnhida", "pec.intahamster", "mdbabidjvs", "dolphinn_76", "bbooai", "hareee134", "rayza_x09x", "goosehouse_hey", "mahmud00r", "mimasenja_", "pagomong", "alias_safidy", "kepobana25", "zulkiflinaumasa", "erictomjerry", "miarotiana52", "alinawazgrewalgg", "klein_moretti301", "chipmun_akj", "pre.tt9", "alliboxo", "jjub_aida877", "khazama160", "donjay232", "fffake568", "sweetsewwt.098", "adamumuhammadinuwa69", "jarwogpx77", "sanjoy_280", "jekipokeman", "nipaakther434", "kuntorojelek", "hddk7711", "chappureo", "byartha9801", "musfikhasan387", "firahyunira", "ratsihoarana.innocent", "de.ra3853", "akibhassain123", "roliaut.1", "raki_bkhan24", "fanja_401", "japirr20", "damzstoretopup1", "zintoo_1111", "james.carter.a", "mdso.hel4079", "rc.gallery27", "abrarnew", "andrhea_cone", "adoyto.kumar", "penguin01mash", "salahrsb5", "mu.zahid276", "5446.se7", "r.stacyyyyyy", "uniw1927", "arinanaharyelinah", "tirthabhowmik50", "rzcmw", "superman_6_0_1", "uwaomagoodluckonyewuchi", "iammoisekhan683", "nhailur", "jeudidiah27", "che_ryybloom", "salbyshai", "anjaraniaina849", "srshakib02", "rangin06", "sianturinurhaida747", "nomenjahanaryleda", "rebel.boy_07", "yusup_iskandar_dinata", "lohitmondal44", "mondalmamud118", "uzmakhanbloch45", "fridaydanielt6y", "indiewtm", "jesaaspt", "criticalchange536", "za.bi8998", "ayesha_malik557", "bhalobasayaj", "letsgrrbadamena", "saqim8345", "cricketwithwahhab", "ihanahemedeyiyan", "annakateluan", "marinoferrez", "tgrshazin0", "christianhln", "tanishaislamrafia123", "demboirs", "andriniarivofiegnena", "megatron_014", "mhmdabrahym6029", "arafatscout1", "abus.5072", "raw5.858", "mamun9p", "niaina.elisa", "pedrio.savio", "melodie.nomena", "taniaaaa429", "faso.uh", "chacha_halim67", "babu.ri3", "dolphin_iq6", "cathyyy154", "mimislam5427g", "alligot700", "pr.sabuj", "ceealexandro", "ruhigy34", "solofotinajean", "japzluk", "saepan2026", "rndri.24", "farabi3055", "bambangsetiadi189", "yudasvr", "soatojo01", "ta.ks9.9", "ano_warff", "wxwin9", "camelliaaaal", "msismailhossen092", "marcoability", "jiniyaaa282", "boss_kamuh_nich", "knisdu44", "panda.bungaindah", "jojokiss001", "fvnkyy_starwars", "ggbcsxfyr", "apurboa8900", "rakibtech738", "1hafi28", "mahmoudahmedsoltan93", "owen4_25", "jpgallovers", "money99tq", "emongazi634", "samim_brotherr", "azizulislamazizul652", "swan_nenina4", "kawsar0981", "amrito1219", "binir1999", "lin_yue40", "tuye.86.2", "mali.kkahmaddd", "austin.rms", "kenpachikorlaks", "panther.2299570", "i_donotknowwhattodo", "jellyfish.5394751", "scvosn", "u.xi03", "2x._iy", "danhae0321", "cortiseo_y09", "llama.28851002", "h2ej1n", "bear.50861955", "gecko.1933544", "trbtrbtrb10", "xx._velvet", "lollloqp", "heju__.zz", "s0xji1", "dain._6208", "g._nuoy", "_9a.xel", "yxo_n2.9", "someonenewn10", "gweondohun416", "me2ett", "wwhdtjql08", "dayblueme", "otter790493", "hxnsv0412", "uosz21", "mahaejin13", "iloveleee2026", "j_w__110117", "moose.72329142", "hihihaha52026", "dasineip", "kdaqf45", "lsm26923", "alligator.9556376", "sung.min1118", "sheep.15771577", "t.hoo8", "eun._.03368", "panda.77661330", "eun._.jin813", "moose.5793117", "x1j__y", "cheetah.65737919", "yudaeng.oo", "1y0.n_", "kang44284", "hx_sxxa", "suan.i07", "0_0yuna08", "our_match_", "saum._4", "gmlka_____", "0fe04", "chloeinstalee", "gmiyun06", "mx13672", "08._1yxn_._", "qwrogt._08", "sky00850", "yeji.n2011", "camel.13427853", "moose.15074739", "6onxen_", "792725_", "kid_ducks", "hamster.8312854", "syx.i0", "chaewon2734", "chipmunk.96680831", "teenage_love0", "panther.4969869", "chyiebd08", "happychloe0223", "1111.xx98.8876", "eu71883", "dinosaur.3476000", "bat.95087044", "llove_186", "x1pz_i", "lucky_boy8640", "josef_goebbels11", "woojo2026", "jeongleen0213", "onlyou1a", "woo_o.8", "ho647660", "bear.89063920", "dudj5667", "ger1iy_18", "weweqq321", "kwkw.kwk7777", "giraffe.6394936", "love.118145", "_hhn10", "gilqnnw", "wayi._hwang", "chamoskelekdn", "godksxkadus", "couple_meetings", "j_.0sun_0", "08._.cute", "only.twostory", "bat.547377", "teen_love2026"];
   var WARN_DM = '안녕하세요! 팔로우 확인이 안 되어서요ㅠ 팔로우 유지 안 하시면 올라간 게시물 내려갑니다! 확인 부탁드려요.';
   var LS_BASE = 'calmuc_baseline_v1';
+  var LS_CURRENT = 'calmuc_current_v1';
   var LS_SNAP_PREFIX = 'calmuc_snap_v1_';
   var SS_DRAFT = 'calmuc_draft_v1';
   var MAX_SNAPS = 30;
@@ -489,6 +508,7 @@ button{ font:inherit; color:inherit; }
   var $ = function(id){ return document.getElementById(id); };
   var baseline = null;
   var lastResult = null;
+  var lastLiveRaw = null;
   var toastTimer = null;
   var parseTimer = null;
   var clearArmed = false;
@@ -685,6 +705,118 @@ button{ font:inherit; color:inherit; }
     return uniqList(parseLines(t, []));
   }
 
+  /* ── live current list (calmuc_current_v1) ── */
+  function hashStr(s){
+    var h = 5381;
+    for(var i=0;i<s.length;i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function parseLiveTimestamp(v){
+    if(v == null || v === '') return null;
+    if(typeof v === 'number' && isFinite(v)){
+      var n = v < 1e12 ? v * 1000 : v;
+      var d = new Date(n);
+      return isNaN(d.getTime()) ? null : d.getTime();
+    }
+    if(typeof v === 'string'){
+      var s = v.trim();
+      if(!s) return null;
+      if(/^\d{10,13}$/.test(s)) return parseLiveTimestamp(Number(s));
+      if(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(s)){
+        var t = Date.parse(s.replace(' ', 'T') + '+09:00');
+        return isNaN(t) ? null : t;
+      }
+      var t2 = Date.parse(s);
+      return isNaN(t2) ? null : t2;
+    }
+    return null;
+  }
+  function idsFromValue(list){
+    var acc = [];
+    function push(v){
+      if(typeof v !== 'string' || !v) return;
+      var h = v.indexOf('instagram.com') !== -1 ? candidateFromUrl(v) : cleanHandle(v);
+      if(h) acc.push(h);
+    }
+    function visit(n){
+      if(n == null) return;
+      if(typeof n === 'string'){ push(n); return; }
+      if(Array.isArray(n)){ for(var i=0;i<n.length;i++) visit(n[i]); return; }
+      if(typeof n !== 'object') return;
+      var keys = ['username','user_name','handle','value','href','url','profile_url','id'];
+      for(var k=0;k<keys.length;k++){ if(typeof n[keys[k]] === 'string') push(n[keys[k]]); }
+      if(typeof n.title === 'string') push(n.title);
+      if(Array.isArray(n.string_list_data)){
+        for(var s=0;s<n.string_list_data.length;s++){
+          var it = n.string_list_data[s];
+          if(it && typeof it === 'object'){
+            if(it.value != null) push(String(it.value));
+            if(it.href) push(String(it.href));
+          }
+        }
+      }
+    }
+    visit(list);
+    return uniqList(acc);
+  }
+  function parseCurrentPayload(raw){
+    var text = String(raw == null ? '' : raw);
+    var trimmed = text.trim();
+    if(!trimmed) return null;
+    var ids = [], updatedAt = null;
+    if(trimmed.charAt(0) === '{' || trimmed.charAt(0) === '['){
+      try {
+        var data = JSON.parse(trimmed);
+        if(Array.isArray(data)){
+          ids = idsFromValue(data);
+        } else if(data && typeof data === 'object'){
+          var tkeys = ['updatedAt','updated_at','savedAt','saved_at','at','ts','timestamp','time','date'];
+          for(var k=0;k<tkeys.length;k++){
+            if(data[tkeys[k]] != null){ updatedAt = parseLiveTimestamp(data[tkeys[k]]); if(updatedAt) break; }
+          }
+          var lkeys = ['followers','ids','list','items','users','accounts','followerIds'];
+          for(var j=0;j<lkeys.length;j++){
+            if(data[lkeys[j]] != null){
+              if(Array.isArray(data[lkeys[j]])) ids = idsFromValue(data[lkeys[j]]);
+              else if(typeof data[lkeys[j]] === 'string') ids = parseSmartText(data[lkeys[j]]);
+              if(ids.length) break;
+            }
+          }
+        }
+      } catch(e){ ids = []; }
+      if(!ids.length) return null;
+    } else {
+      ids = parseSmartText(trimmed);
+    }
+    if(!ids.length) return null;
+    return { ids: uniqList(ids), updatedAt: updatedAt, raw: text };
+  }
+  function renderLiveMeta(p){
+    var node = $('liveMeta');
+    if(!p){ node.hidden = true; node.textContent = ''; return; }
+    node.textContent = p.updatedAt
+      ? '🔄 마지막 실시간 불러오기: ' + fmtSnapTime(p.updatedAt) + ' · ' + p.ids.length + '명'
+      : '🔄 마지막 실시간 불러오기: ' + p.ids.length + '명 (시간 정보 없음)';
+    node.hidden = false;
+  }
+  function loadLiveCurrent(announce){
+    var raw = null;
+    try { raw = localStorage.getItem(LS_CURRENT); } catch(e){}
+    if(!raw || !raw.trim()) return false;
+    if(raw === lastLiveRaw) return false;
+    var parsed = parseCurrentPayload(raw);
+    if(!parsed) return false;
+    lastLiveRaw = raw;
+    $('curText').value = parsed.ids.join('\n');
+    saveDraft();
+    updateParseInfo(true);
+    renderLiveMeta(parsed);
+    var autoKey = 'live:' + (parsed.updatedAt || '') + ':' + parsed.ids.length + ':' + hashStr(parsed.ids.join(','));
+    runCompare({ auto: true, autoKey: autoKey });
+    if(announce) toast('🔄 실시간 팔로워 ' + parsed.ids.length + '명을 불러와 비교했어요');
+    return true;
+  }
+
   /* ── baseline ──────────────────────── */
   function loadBaseline(){
     try {
@@ -807,7 +939,8 @@ button{ font:inherit; color:inherit; }
   }
 
   /* ── compare ───────────────────────── */
-  function runCompare(){
+  function runCompare(opts){
+    opts = opts || {};
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     var curIds = parseSmartText($('curText').value);
     if(!curIds.length){
@@ -839,15 +972,28 @@ button{ font:inherit; color:inherit; }
       removed: removed,
       added: added,
       kept: kept,
-      ms: ms
+      ms: ms,
+      autoKey: opts.autoKey || null
     };
     renderResult(lastResult);
-    saveSnapshot(lastResult);
+    if(!(lastResult.autoKey && hasAutoSnapshot(lastResult.autoKey, lastResult))) saveSnapshot(lastResult);
     renderHistory();
     var wrap = $('resultWrap');
     wrap.hidden = false;
     $('resultEmpty').hidden = true;
-    $('resultSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if(opts.auto){
+      setTimeout(function(){ $('resultSec').scrollIntoView({ behavior: 'auto', block: 'start' }); }, 90);
+    } else {
+      $('resultSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function hasAutoSnapshot(autoKey, r){
+    var snaps = loadSnapshots();
+    for(var i=0;i<snaps.length;i++){
+      if(snaps[i].autoKey === autoKey && snaps[i].baseCount === r.baseCount && snaps[i].baseLabel === r.baseLabel) return true;
+    }
+    return false;
   }
 
   function makeRemovedRow(id){
@@ -944,7 +1090,7 @@ button{ font:inherit; color:inherit; }
       id: r.id, ts: r.ts, at: r.at,
       baseLabel: r.baseLabel, baseKind: r.baseKind, baseCount: r.baseCount,
       curCount: r.curCount, removed: r.removed.slice(), added: r.added.slice(),
-      keptCount: r.kept.length, ms: r.ms
+      keptCount: r.kept.length, ms: r.ms, autoKey: r.autoKey || null
     };
     try { localStorage.setItem(LS_SNAP_PREFIX + r.id, JSON.stringify(rec)); } catch(e){}
     pruneSnapshots();
@@ -1081,7 +1227,20 @@ button{ font:inherit; color:inherit; }
     document.addEventListener('keydown', function(ev){
       if(ev.key === 'Escape' && !$('copySheet').hidden) closeCopySheet();
     });
-    $('btnCompare').addEventListener('click', runCompare);
+    $('btnCompare').addEventListener('click', function(){ runCompare(); });
+    $('btnLive').addEventListener('click', function(ev){
+      var host = (window.location && window.location.hostname) || '';
+      if(/(^|\.)github\.io$/i.test(host)){
+        ev.preventDefault();
+        toast('피클 앱 안의 미니앱에서 누르면 제가 실시간으로 팔로워를 불러와 드려요!');
+      }
+    });
+    window.addEventListener('storage', function(ev){
+      if(ev && ev.key === LS_CURRENT) loadLiveCurrent(true);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') loadLiveCurrent(false);
+    });
     $('btnLoadDefault').addEventListener('click', function(){
       resetToDefaultBaseline('📌 오늘(12/20) 기준선(' + DEFAULT_IDS.length + '명)을 불러왔어요');
     });
@@ -1172,6 +1331,7 @@ button{ font:inherit; color:inherit; }
   $('dmQuoteText').textContent = '“' + WARN_DM + '”';
   updateParseInfo(true);
   renderHistory();
+  loadLiveCurrent(false);
 })();
 </script>
 </body>
